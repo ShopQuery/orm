@@ -1,4 +1,4 @@
-import type { LocalDriver, LocalObservation, LocalSchema, LocalStore } from './types.js';
+import type { LocalDriver, LocalObservation, LocalSchema, LocalStore } from '../types.js';
 export declare class DexieDriver implements LocalDriver {
     private readonly databaseName;
     private db?;

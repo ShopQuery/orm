@@ -1,11 +1,11 @@
-import { BaseApi } from './base_api.js'
-import type { ModelClass, ModelStatic } from './base_model.js'
+import { BaseApi } from '~/base_api.js'
+import type { ModelClass, ModelStatic } from '~/base_model.js'
 import type {
   ColumnDefinition,
   LocalSchema,
   LocalStoreSchema,
   RelationDefinition
-} from './types.js'
+} from '~/types.js'
 
 const BASE_COLUMNS: ColumnDefinition[] = [
   { property: 'id', primary: true },

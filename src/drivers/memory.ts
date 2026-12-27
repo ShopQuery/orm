@@ -1,11 +1,11 @@
-import { applyQuerySpec, cloneValue, resolveUpdate } from './driver_utils.js'
+import { applyQuerySpec, cloneValue, resolveUpdate } from '~/drivers/utils.js'
 import type {
   LocalDriver,
   LocalObservation,
   LocalSchema,
   LocalStore,
   LocalStoreSchema
-} from './types.js'
+} from '~/types.js'
 
 const primaryKeyOf = (schema: LocalStoreSchema) => schema.primaryKey ?? 'id'
 
@@ -16,7 +16,7 @@ export class MemoryDriver implements LocalDriver {
   private listeners = new Map<string, Set<() => void>>()
   private globalListeners = new Set<() => void>()
   private ready: Promise<void> = Promise.resolve()
-  private queue: Promise<void> = Promise.resolve()
+	private queue: Promise<void> = Promise.resolve()
 
   open(schema: LocalSchema) {
     this.schema = schema

@@ -1,12 +1,8 @@
-import { BaseApi } from '../src/base_api.js'
-import { BaseModel, type ModelClass } from '../src/base_model.js'
-import { createLocalClient, type LocalClient } from '../src/client.js'
-import {
-  registerColumn,
-  registerModel,
-  registerRelation
-} from '../src/schema.js'
-import { MemoryDriver } from '../src/memory_driver.js'
+import { BaseApi } from '~/base_api.js'
+import { BaseModel, type ModelClass } from '~/base_model.js'
+import { createLocalClient, type LocalClient } from '~/client.js'
+import { registerColumn, registerModel, registerRelation } from '~/schema.js'
+import { MemoryDriver } from '~/drivers/memory.js'
 import type {
   ColumnOptions,
   LocalBlobTransport,
@@ -14,7 +10,7 @@ import type {
   LocalDriver,
   LocalErrorReporter,
   ModelRelationInput
-} from '../src/types.js'
+} from '~/types.js'
 
 export type TestClock = LocalClock & {
   advance(ms: number): void

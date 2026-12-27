@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { BaseModel } from '../src/base_model.js'
-import { setLocalClient } from '../src/client.js'
+import { BaseModel } from '~/base_model.js'
+import { setLocalClient } from '~/client.js'
 import { createTestClient, defineTestModel } from './helpers.js'
 
 afterEach(() => {

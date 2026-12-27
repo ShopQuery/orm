@@ -1,4 +1,4 @@
-import type { LocalQuerySpec, LocalStoreUpdate } from './types.js'
+import type { LocalQuerySpec, LocalStoreUpdate } from '~/types.js'
 
 export const cloneValue = <T>(value: T): T => {
   if (value === null || typeof value !== 'object') return value

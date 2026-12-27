@@ -1,5 +1,5 @@
 import { Dexie, liveQuery } from 'dexie';
-import { applyQuerySpec, resolveUpdate } from './driver_utils.js';
+import { applyQuerySpec, resolveUpdate } from './utils.js';
 const buildDexieSchema = (schema) => {
     const stores = {};
     for (const [name, spec] of Object.entries(schema.stores)) {

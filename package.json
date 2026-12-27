@@ -15,12 +15,12 @@
       "import": "./dist/index.js"
     },
     "./dexie": {
-      "types": "./dist/dexie_driver.d.ts",
-      "import": "./dist/dexie_driver.js"
+      "types": "./dist/drivers/dexie.d.ts",
+      "import": "./dist/drivers/dexie.js"
     },
     "./memory": {
-      "types": "./dist/memory_driver.d.ts",
-      "import": "./dist/memory_driver.js"
+      "types": "./dist/drivers/memory.d.ts",
+      "import": "./dist/drivers/memory.js"
     },
     "./package.json": "./package.json"
   },
@@ -29,7 +29,7 @@
     "README.md"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "tsc -p tsconfig.build.json && node scripts/rewrite-dist-imports.mjs",
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
     "test:watch": "vitest",

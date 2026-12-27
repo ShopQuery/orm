@@ -1,10 +1,10 @@
-import type { LocalClient } from './client.js'
+import type { LocalClient } from '~/client.js'
 import type {
   LocalBlobRecord,
   LocalBlobStatus,
   LocalBlobTransport,
   LocalBlobVisibility
-} from './types.js'
+} from '~/types.js'
 
 type BlobMetadata = Partial<{
   type: string

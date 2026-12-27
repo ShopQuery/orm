@@ -1,11 +1,11 @@
 import { Dexie, liveQuery, type Table } from 'dexie'
-import { applyQuerySpec, resolveUpdate } from './driver_utils.js'
 import type {
   LocalDriver,
   LocalObservation,
   LocalSchema,
   LocalStore
-} from './types.js'
+} from '~/types.js'
+import { applyQuerySpec, resolveUpdate } from './utils.js'
 
 const buildDexieSchema = (schema: LocalSchema) => {
   const stores: Record<string, string> = {}

@@ -1,5 +1,5 @@
-import { BaseApi } from './base_api.js'
-import { getLocalClient } from './client.js'
+import { BaseApi } from '~/base_api.js'
+import { getLocalClient } from '~/client.js'
 import type {
   ApiListOptions,
   BulkUpdateOptions,
@@ -8,7 +8,7 @@ import type {
   SyncState,
   UpdateOptions,
   WriteOptions
-} from './types.js'
+} from '~/types.js'
 import {
   apiParams as buildApiParams,
   buildApiPayload as buildModelApiPayload,
@@ -16,7 +16,7 @@ import {
   fromApi,
   markSynced as markModelSynced,
   toModel as createModel
-} from './serialization.js'
+} from '~/serialization.js'
 
 export type ModelStatic = (new () => BaseModel) & {
   entity: string

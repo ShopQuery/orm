@@ -1,11 +1,11 @@
-import type { BaseModel } from './base_model.js'
-import type { LocalClient } from './client.js'
-import type { LocalEntity } from './entity.js'
+import type { BaseModel } from '~/base_model.js'
+import type { LocalClient } from '~/client.js'
+import type { LocalEntity } from '~/entity.js'
 import type {
   LocalQueryApiFn,
   LocalQueryKey,
   LocalQueryLocalFn
-} from './types.js'
+} from '~/types.js'
 
 export class LocalQueryController<Model extends BaseModel, Data> {
   constructor(

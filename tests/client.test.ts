@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest'
-import { createLocalClient } from '../src/client.js'
-import { DexieDriver } from '../src/dexie_driver.js'
-import { MemoryDriver } from '../src/memory_driver.js'
-import { resolveQueryKey, serializeQueryKey } from '../src/query_key.js'
+import { createLocalClient } from '~/client.js'
+import { DexieDriver } from '~/drivers/dexie.js'
+import { MemoryDriver } from '~/drivers/memory.js'
+import { resolveQueryKey, serializeQueryKey } from '~/query_key.js'
 import { TestApi, defineTestModel, createTestClient } from './helpers.js'
 
 const entityName = (prefix: string) =>

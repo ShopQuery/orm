@@ -2,14 +2,14 @@ import {
   registerModel,
   registerModelColumns,
   registerModelRelations
-} from './schema.js'
-import type { ModelClass } from './base_model.js'
+} from '~/schema.js'
+import type { ModelClass } from '~/base_model.js'
 import type {
   ColumnDefinition,
   ColumnOptions,
   RelationDefinition,
   RelationOptions
-} from './types.js'
+} from '~/types.js'
 
 const metadataSymbol = Symbol.for('Symbol.metadata')
 if (!(Symbol as unknown as { metadata?: symbol }).metadata) {

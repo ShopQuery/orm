@@ -1,5 +1,5 @@
-import type { BaseModel } from './base_model.js'
-import type { ApiList, LocalRestClient } from './types.js'
+import type { BaseModel } from '~/base_model.js'
+import type { ApiList, LocalRestClient } from '~/types.js'
 
 export type ApiListParams = Record<string, unknown>
 

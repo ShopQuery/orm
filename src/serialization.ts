@@ -1,7 +1,7 @@
-import { makeId } from './id.js'
-import type { BaseModel, ModelClass } from './base_model.js'
-import type { ColumnDefault, SyncState } from './types.js'
-import { getColumns, getRelations } from './schema.js'
+import { makeId } from '~/id.js'
+import type { BaseModel, ModelClass } from '~/base_model.js'
+import type { ColumnDefault, SyncState } from '~/types.js'
+import { getColumns, getRelations } from '~/schema.js'
 
 export const markSynced = <Model extends BaseModel>(
   row: Model,
