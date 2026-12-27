@@ -16,14 +16,11 @@ const BASE_COLUMNS: ColumnDefinition[] = [
   { property: 'lastSyncedAt' }
 ]
 
-const columnsByModel = new WeakMap<Function, Map<string, ColumnDefinition>>()
-const relationsByModel = new WeakMap<
-  Function,
-  Map<string, RelationDefinition>
->()
+const columnsByModel = new WeakMap<object, Map<string, ColumnDefinition>>()
+const relationsByModel = new WeakMap<object, Map<string, RelationDefinition>>()
 const modelsByEntity = new Map<string, ModelClass>()
 
-const ensureColumns = (model: Function) => {
+const ensureColumns = (model: object) => {
   let columns = columnsByModel.get(model)
   if (columns) return columns
   columns = new Map()
@@ -31,12 +28,12 @@ const ensureColumns = (model: Function) => {
   return columns
 }
 
-export const registerColumn = (model: Function, column: ColumnDefinition) => {
+export const registerColumn = (model: object, column: ColumnDefinition) => {
   ensureColumns(model).set(column.property, column)
 }
 
 export const registerModelColumns = (
-  model: Function,
+  model: object,
   columns: ColumnDefinition[]
 ) => {
   columnsByModel.set(
@@ -46,7 +43,7 @@ export const registerModelColumns = (
 }
 
 export const registerRelation = (
-  model: Function,
+  model: object,
   relation: RelationDefinition
 ) => {
   let relations = relationsByModel.get(model)
@@ -58,7 +55,7 @@ export const registerRelation = (
 }
 
 export const registerModelRelations = (
-  model: Function,
+  model: object,
   relations: RelationDefinition[]
 ) => {
   relationsByModel.set(
@@ -77,17 +74,17 @@ export const getModel = (entity: string) => modelsByEntity.get(entity)
 
 export const getModels = () => Array.from(modelsByEntity.values())
 
-const chainFor = (model: Function) => {
-  const chain: Function[] = []
-  let current = model
-  while (current && current.name) {
+const chainFor = (model: object) => {
+  const chain: object[] = []
+  let current: object | null = model
+  while (typeof current === 'function' && current.name) {
     chain.unshift(current)
-    current = Object.getPrototypeOf(current)
+    current = Object.getPrototypeOf(current) as object | null
   }
   return chain
 }
 
-export const getColumns = (model: Function) => {
+export const getColumns = (model: object) => {
   const columns = new Map<string, ColumnDefinition>()
   for (const column of BASE_COLUMNS) columns.set(column.property, column)
 
@@ -100,7 +97,7 @@ export const getColumns = (model: Function) => {
   return Array.from(columns.values())
 }
 
-export const getRelations = (model: Function) => {
+export const getRelations = (model: object) => {
   const relations = new Map<string, RelationDefinition>()
 
   for (const item of chainFor(model)) {

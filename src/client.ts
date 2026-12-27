@@ -100,9 +100,7 @@ export class LocalClient {
     return store as LocalStore<T, K>
   }
 
-  entityStore<Model extends BaseModel>(
-    model: ModelClass<Model>
-  ) {
+  entityStore<Model extends BaseModel>(model: ModelClass<Model>) {
     return this.store<Model, string>(model.entity)
   }
 

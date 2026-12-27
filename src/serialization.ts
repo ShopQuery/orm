@@ -16,7 +16,13 @@ export const createApiPayload = <Model extends BaseModel>(
   model: ModelClass<Model>,
   row: Model
 ) => {
-  const { syncState, localUpdatedAt, lastSyncedAt, deletedAt, ...payload } = row
+  const {
+    syncState: _syncState,
+    localUpdatedAt: _localUpdatedAt,
+    lastSyncedAt: _lastSyncedAt,
+    deletedAt: _deletedAt,
+    ...payload
+  } = row
 
   for (const relation of getRelations(model)) {
     if (!relation.mutateApi) delete payload[relation.property]

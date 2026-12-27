@@ -32,7 +32,10 @@
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "nanoid": "^5.1.9"
@@ -49,9 +52,15 @@
     "@types/node": "^22.15.21",
     "dexie": "^4.4.2",
     "fake-indexeddb": "^6.2.9",
-    "typescript": "^5.9.3",
     "vite": "^6.4.0",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "@eslint/js": "^9.39.1",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "eslint": "^9.39.1",
+    "eslint-config-prettier": "^10.1.8",
+    "prettier": "^3.8.1",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "typescript-eslint": "^8.48.0"
   },
   "license": "UNLICENSED"
 }

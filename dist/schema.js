@@ -46,7 +46,7 @@ export const getModels = () => Array.from(modelsByEntity.values());
 const chainFor = (model) => {
     const chain = [];
     let current = model;
-    while (current && current.name) {
+    while (typeof current === 'function' && current.name) {
         chain.unshift(current);
         current = Object.getPrototypeOf(current);
     }

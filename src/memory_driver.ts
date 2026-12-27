@@ -31,62 +31,63 @@ export class MemoryDriver implements LocalDriver {
   }
 
   store<T = any, K = string>(name: string): LocalStore<T, K> {
-    const driver = this
+    const ready = this.ready
     const map = () => {
-      const store = driver.stores.get(name)
+      const store = this.stores.get(name)
       if (!store) throw new Error(`Unknown local store: ${name}`)
       return store
     }
     const schema = () => {
-      const spec = driver.schema?.stores[name]
+      const spec = this.schema?.stores[name]
       if (!spec) throw new Error(`Unknown local store schema: ${name}`)
       return spec
     }
     const keyOf = (value: any): K => value[primaryKeyOf(schema())] as K
     const notify = () => {
-      for (const listener of driver.listeners.get(name) ?? []) listener()
-      for (const listener of driver.globalListeners) listener()
+      for (const listener of this.listeners.get(name) ?? []) listener()
+      for (const listener of this.globalListeners) listener()
+    }
+    const putRecord = async (value: T): Promise<K> => {
+      await ready
+      const spec = schema()
+      const keyField = primaryKeyOf(spec)
+      const record = value as Record<string, unknown> & { id?: any }
+      let key = record[keyField] as K | undefined
+      if (key === undefined && spec.autoIncrement) {
+        const next = (this.nextIds.get(name) ?? 0) + 1
+        this.nextIds.set(name, next)
+        record[keyField] = next
+        key = next as K
+      }
+      if (key === undefined)
+        throw new Error(`${name} record requires ${keyField}`)
+      map().set(key as string | number, cloneValue(record))
+      notify()
+      return key
     }
 
-    const store: LocalStore<T, K> = {
+    return {
       async get(key) {
-        await driver.ready
+        await ready
         const value = map().get(key as string | number)
         return value === undefined ? undefined : cloneValue(value)
       },
       async bulkGet(keys) {
-        await driver.ready
+        await ready
         return keys.map((key) => {
           const value = map().get(key as string | number)
           return value === undefined ? undefined : cloneValue(value)
         })
       },
-      async put(value) {
-        await driver.ready
-        const spec = schema()
-        const keyField = primaryKeyOf(spec)
-        const record = value as Record<string, unknown> & { id?: any }
-        let key = record[keyField] as K | undefined
-        if (key === undefined && spec.autoIncrement) {
-          const next = (driver.nextIds.get(name) ?? 0) + 1
-          driver.nextIds.set(name, next)
-          record[keyField] = next
-          key = next as K
-        }
-        if (key === undefined)
-          throw new Error(`${name} record requires ${keyField}`)
-        map().set(key as string | number, cloneValue(record))
-        notify()
-        return key
-      },
+      put: putRecord,
       async bulkPut(values) {
-        await driver.ready
+        await ready
         const keys: K[] = []
-        for (const value of values) keys.push(await store.put(value))
+        for (const value of values) keys.push(await putRecord(value))
         return keys
       },
       async update(key, patch) {
-        await driver.ready
+        await ready
         const normalizedKey = key as string | number
         const current = map().get(normalizedKey)
         if (current === undefined) return
@@ -95,7 +96,7 @@ export class MemoryDriver implements LocalDriver {
         notify()
       },
       async bulkUpdate(updates) {
-        await driver.ready
+        await ready
         for (const { key, changes } of updates) {
           const normalizedKey = key as string | number
           const current = map().get(normalizedKey)
@@ -105,27 +106,27 @@ export class MemoryDriver implements LocalDriver {
         notify()
       },
       async delete(key) {
-        await driver.ready
+        await ready
         map().delete(key as string | number)
         notify()
       },
       async bulkDelete(keys) {
-        await driver.ready
+        await ready
         for (const key of keys) map().delete(key as string | number)
         notify()
       },
       async clear() {
-        await driver.ready
+        await ready
         map().clear()
         notify()
       },
       async query(spec) {
-        await driver.ready
+        await ready
         const rows = Array.from(map().values()).map((row) => cloneValue(row))
         return applyQuerySpec(rows, spec) as T[]
       },
       async updateWhere(spec, patch) {
-        await driver.ready
+        await ready
         const rows = applyQuerySpec(Array.from(map().values()), spec)
         for (const row of rows) {
           const key = keyOf(row) as string | number
@@ -139,7 +140,6 @@ export class MemoryDriver implements LocalDriver {
         if (rows.length) notify()
       }
     }
-    return store
   }
 
   transaction<T>(stores: string[], fn: () => Promise<T>): Promise<T> {

@@ -8,14 +8,21 @@ export class BaseApi<Model extends BaseModel> {
 
   params: ApiListParams = {}
 
-  async list(rest: LocalRestClient, params?: ApiListParams): Promise<ApiList<Model>> {
+  async list(
+    rest: LocalRestClient,
+    params?: ApiListParams
+  ): Promise<ApiList<Model>> {
     const { data } = await rest.get<ApiList<Model>>(this.endpoint, {
       params: { ...this.params, ...params }
     })
     return data
   }
 
-  async show(rest: LocalRestClient, id: string, params?: ApiListParams): Promise<Model> {
+  async show(
+    rest: LocalRestClient,
+    id: string,
+    params?: ApiListParams
+  ): Promise<Model> {
     const { data } = await rest.get<Model>(`${this.endpoint}/${id}`, {
       params: { ...this.params, ...params }
     })
@@ -30,7 +37,11 @@ export class BaseApi<Model extends BaseModel> {
     return data
   }
 
-  async update(rest: LocalRestClient, id: string, model: Partial<Model>): Promise<Model> {
+  async update(
+    rest: LocalRestClient,
+    id: string,
+    model: Partial<Model>
+  ): Promise<Model> {
     const { data } = await rest.put<Model>(
       `${this.endpoint}/${id}`,
       this.apiPayload(model)
@@ -54,8 +65,13 @@ export class BaseApi<Model extends BaseModel> {
   }
 
   protected apiPayload(model: Partial<Model>): Record<string, unknown> {
-    const { syncState, localUpdatedAt, lastSyncedAt, deletedAt, ...payload } =
-      model
+    const {
+      syncState: _syncState,
+      localUpdatedAt: _localUpdatedAt,
+      lastSyncedAt: _lastSyncedAt,
+      deletedAt: _deletedAt,
+      ...payload
+    } = model
     return payload
   }
 

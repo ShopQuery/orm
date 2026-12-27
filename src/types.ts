@@ -129,8 +129,7 @@ export type LocalSnapshotRecord = {
 }
 
 export type ColumnDefault<Model = any> =
-  | unknown
-  | ((row: Partial<Model>) => unknown)
+  unknown | ((row: Partial<Model>) => unknown)
 
 export type ColumnOptions<Model = any> = {
   default?: ColumnDefault<Model>
@@ -184,7 +183,9 @@ export type LocalObservationHandlers<T> = {
   error?: (error: unknown) => void
 }
 export type LocalObservation<T> = {
-  subscribe: (handlers: LocalObservationHandlers<T>) => LocalObservationSubscription
+  subscribe: (
+    handlers: LocalObservationHandlers<T>
+  ) => LocalObservationSubscription
 }
 
 export type LocalStore<T = any, K = string> = {
@@ -242,9 +243,7 @@ export type LocalClientOptions = {
 
 export type Primitive = number | string | boolean | undefined
 export type LocalQueryKeyPart =
-  | Primitive
-  | { value: Primitive }
-  | (() => Primitive)
+  Primitive | { value: Primitive } | (() => Primitive)
 export type LocalQueryKey = LocalQueryKeyPart[]
 
 export type LocalQueryApiFn<Model extends BaseModel> = (

@@ -1,5 +1,10 @@
 import { describe, expect, it, vi } from 'vitest'
-import { TestApi, createTestClient, defineTestModel, deferred } from './helpers.js'
+import {
+  TestApi,
+  createTestClient,
+  defineTestModel,
+  deferred
+} from './helpers.js'
 
 const entityName = (prefix: string) =>
   `${prefix}_${Math.random().toString(36).slice(2)}`

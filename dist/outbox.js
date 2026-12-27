@@ -30,7 +30,7 @@ export class Outbox {
     }
     recover() {
         return this.enqueueTask(async () => {
-            await this.client.outboxStore.updateWhere({ where: { field: 'status', op: '=', value: 'syncing' } }, (entry) => ({ status: 'pending', updatedAt: this.client.now() }));
+            await this.client.outboxStore.updateWhere({ where: { field: 'status', op: '=', value: 'syncing' } }, () => ({ status: 'pending', updatedAt: this.client.now() }));
         });
     }
     async pendingDeletes(entity) {

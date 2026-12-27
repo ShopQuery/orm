@@ -34,7 +34,7 @@ export class BaseApi {
         return this.notImplemented('bulkUpdate');
     }
     apiPayload(model) {
-        const { syncState, localUpdatedAt, lastSyncedAt, deletedAt, ...payload } = model;
+        const { syncState: _syncState, localUpdatedAt: _localUpdatedAt, lastSyncedAt: _lastSyncedAt, deletedAt: _deletedAt, ...payload } = model;
         return payload;
     }
     notImplemented(method) {

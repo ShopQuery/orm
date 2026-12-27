@@ -52,7 +52,7 @@ export class Outbox {
     return this.enqueueTask(async () => {
       await this.client.outboxStore.updateWhere(
         { where: { field: 'status', op: '=', value: 'syncing' } },
-        (entry) => ({ status: 'pending', updatedAt: this.client.now() })
+        () => ({ status: 'pending', updatedAt: this.client.now() })
       )
     })
   }
