@@ -25,9 +25,7 @@ import '~/models'
 import { createLocalClient, setLocalClient } from '@shopquery/orm'
 import { DexieDriver } from '@shopquery/orm/dexie'
 
-const client = createLocalClient({
-  driver: new DexieDriver('sq_admin')
-})
+const client = createLocalClient({ driver: new DexieDriver('sq_admin') })
 setLocalClient(client)
 ```
 

@@ -216,10 +216,7 @@ export type LocalDriver = {
   close(): Promise<void>
 }
 
-export type LocalClock = {
-  now: () => string
-  nowMs: () => number
-}
+export type LocalClock = { now: () => string; nowMs: () => number }
 
 export type LocalErrorReporter = (
   error: unknown,

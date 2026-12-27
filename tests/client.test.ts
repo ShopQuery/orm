@@ -121,13 +121,7 @@ describe('LocalClient', () => {
     }
     api.handlers.list = async () => ({
       data: [{ id: '1', title: 'server' }],
-      meta: {
-        total: 1,
-        perPage: 10,
-        currentPage: 1,
-        firstPage: 1,
-        lastPage: 1
-      }
+      meta: { total: 1, perPage: 10, currentPage: 1, firstPage: 1, lastPage: 1 }
     })
     const Model = defineTestModel(entityName('reload'), { api })
     const driver1 = new DexieDriver(databaseName)
