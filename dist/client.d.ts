@@ -1,0 +1,48 @@
+import { BlobManager } from './blob_manager.js';
+import type { BaseModel, ModelClass } from './base_model.js';
+import { LocalEntity } from './entity.js';
+import { Outbox } from './outbox.js';
+import { QueryCache } from './query_cache.js';
+import { SnapshotCache } from './snapshot_cache.js';
+import type { LocalBlobRecord, LocalClientOptions, LocalClock, LocalDriver, LocalErrorReporter, LocalOutboxEntry, LocalQueryRecord, LocalRestClient, LocalSchema, LocalSnapshotRecord, LocalStore } from './types.js';
+export declare class LocalClient {
+    private readonly driver;
+    readonly schema: LocalSchema;
+    readonly clock: LocalClock;
+    reporter: LocalErrorReporter;
+    readonly ready: Promise<void>;
+    readonly blobStore: LocalStore<LocalBlobRecord, number>;
+    readonly outboxStore: LocalStore<LocalOutboxEntry>;
+    readonly queryStore: LocalStore<LocalQueryRecord>;
+    readonly snapshotStore: LocalStore<LocalSnapshotRecord>;
+    readonly queryCache: QueryCache;
+    readonly outbox: Outbox;
+    readonly snapshots: SnapshotCache;
+    readonly blobs: BlobManager;
+    private readonly storeCache;
+    private readonly entityCache;
+    private restTransport?;
+    constructor(driver: LocalDriver, options?: Omit<LocalClientOptions, 'driver'>);
+    store<T = any, K = string>(name: string): LocalStore<T, K>;
+    entityStore<Model extends BaseModel>(model: ModelClass<Model>): LocalStore<Model, string>;
+    entity<Model extends BaseModel>(model: ModelClass<Model>): LocalEntity<Model>;
+    setRest(rest: LocalRestClient): void;
+    get hasRest(): boolean;
+    get rest(): LocalRestClient;
+    now(): string;
+    nowMs(): number;
+    observe<T>(query: () => T | Promise<T>, stores?: string[]): import("./types.js").LocalObservation<T>;
+    transaction<T>(stores: string[], fn: () => Promise<T>): Promise<T>;
+    clear(): Promise<void>;
+    invalidateQueries(entity: string, options?: {
+        apiStale?: boolean;
+        localStale?: boolean;
+    }): Promise<void>;
+    invalidateRelatedQueries(model: ModelClass<any>): Promise<void>;
+    markAllApiStale(): Promise<void>;
+    close(): Promise<void>;
+}
+export declare const createLocalClient: (options: LocalClientOptions) => LocalClient;
+export declare const setLocalClient: (client?: LocalClient) => void;
+export declare const getLocalClient: () => LocalClient;
+export type { ModelClass };

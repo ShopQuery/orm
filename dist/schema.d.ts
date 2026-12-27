@@ -1,0 +1,12 @@
+import type { ModelClass, ModelStatic } from './base_model.js';
+import type { ColumnDefinition, LocalSchema, RelationDefinition } from './types.js';
+export declare const registerColumn: (model: Function, column: ColumnDefinition) => void;
+export declare const registerModelColumns: (model: Function, columns: ColumnDefinition[]) => void;
+export declare const registerRelation: (model: Function, relation: RelationDefinition) => void;
+export declare const registerModelRelations: (model: Function, relations: RelationDefinition[]) => void;
+export declare const registerModel: (model: ModelStatic) => void;
+export declare const getModel: (entity: string) => ModelClass | undefined;
+export declare const getModels: () => ModelClass[];
+export declare const getColumns: (model: Function) => ColumnDefinition[];
+export declare const getRelations: (model: Function) => RelationDefinition[];
+export declare const buildLocalSchema: (models?: ModelClass[], version?: number) => LocalSchema;

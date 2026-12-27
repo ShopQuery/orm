@@ -1,0 +1,57 @@
+{
+  "name": "@shopquery/orm",
+  "version": "0.0.0",
+  "private": false,
+  "type": "module",
+  "sideEffects": [
+    "./dist/decorators.js"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./dexie": {
+      "types": "./dist/dexie_driver.d.ts",
+      "import": "./dist/dexie_driver.js"
+    },
+    "./memory": {
+      "types": "./dist/memory_driver.d.ts",
+      "import": "./dist/memory_driver.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "nanoid": "^5.1.9"
+  },
+  "peerDependencies": {
+    "dexie": "^4.4.2"
+  },
+  "peerDependenciesMeta": {
+    "dexie": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.21",
+    "dexie": "^4.4.2",
+    "fake-indexeddb": "^6.2.9",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.0",
+    "vitest": "^5.1.2"
+  },
+  "license": "UNLICENSED"
+}
