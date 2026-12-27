@@ -16,7 +16,7 @@ export class MemoryDriver implements LocalDriver {
   private listeners = new Map<string, Set<() => void>>()
   private globalListeners = new Set<() => void>()
   private ready: Promise<void> = Promise.resolve()
-	private queue: Promise<void> = Promise.resolve()
+  private queue: Promise<void> = Promise.resolve()
 
   open(schema: LocalSchema) {
     this.schema = schema

@@ -19,7 +19,7 @@
 - Tests live in `tests/` and run with Vitest + `fake-indexeddb`.
 - Run `yarn test` after changes.
 - Run `yarn typecheck` after changes.
-- Run `yarn lint` and `yarn format:check` after changes.
+- Run `yarn lint` after changes.
 - Run `yarn build` before committing so `dist/` is current for git consumers.
 
 ## Code quality

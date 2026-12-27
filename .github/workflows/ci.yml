@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   checks:
-    name: Format, lint, typecheck and tests
+    name: Lint, typecheck and tests
     runs-on: blacksmith-4vcpu-ubuntu-2404
 
     steps:
@@ -26,9 +26,6 @@ jobs:
 
       - name: Install dependencies
         run: yarn install --frozen-lockfile
-
-      - name: Check formatting
-        run: yarn format:check
 
       - name: Lint
         run: yarn lint

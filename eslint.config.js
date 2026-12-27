@@ -1,5 +1,5 @@
 import eslint from '@eslint/js'
-import prettier from 'eslint-config-prettier'
+import prettierRecommended from 'eslint-plugin-prettier/recommended'
 import tseslint from 'typescript-eslint'
 
 export default tseslint.config(
@@ -23,5 +23,5 @@ export default tseslint.config(
       'prefer-const': 'error'
     }
   },
-  prettier
+  prettierRecommended
 )
