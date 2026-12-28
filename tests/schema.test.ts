@@ -135,10 +135,7 @@ describe('standard decorators and schema metadata', () => {
     const schema = buildLocalSchema([Model], 42)
 
     expect(schema.version).toBe(42)
-    expect(schema.stores.blobs).toMatchObject({
-      autoIncrement: true,
-      unique: ['path']
-    })
+    expect(schema.stores.blobs).toBeUndefined()
     expect(schema.stores.outbox?.compound).toEqual([
       ['operation', 'entity', 'entityId']
     ])

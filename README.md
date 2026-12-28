@@ -10,7 +10,6 @@ Includes:
 - Memory and Dexie drivers
 - optimistic mutations with persistent outbox sync and retries
 - locally cached queries and snapshots
-- blob upload/download/delete staging
 
 ## Entry points
 

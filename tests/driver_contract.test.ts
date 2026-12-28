@@ -167,22 +167,23 @@ describe.each(['memory', 'dexie'] as const)(
 )
 
 describe('Driver schema capabilities', () => {
-  it('auto increments blob ids and stores rows without an explicit id', async () => {
+  it('auto increments ids and stores rows without an explicit id', async () => {
     for (const fresh of [
       new MemoryDriver(),
-      new DexieDriver(`sq_blob_${Date.now()}_${Math.random()}`)
+      new DexieDriver(`sq_auto_${Date.now()}_${Math.random()}`)
     ]) {
       const Model = defineTestModel(
-        `blob_${Math.random().toString(36).slice(2)}`
+        `auto_${Math.random().toString(36).slice(2)}`
       )
       const schema = buildLocalSchema([Model], 1)
+      schema.stores.records = { autoIncrement: true }
       await fresh.open(schema)
-      const blobs = fresh.store<any, number>('blobs')
-      const first = await blobs.put({ path: 'a', status: 'cached' })
-      const second = await blobs.put({ path: 'b', status: 'cached' })
+      const records = fresh.store<any, number>('records')
+      const first = await records.put({ path: 'a', status: 'cached' })
+      const second = await records.put({ path: 'b', status: 'cached' })
       expect(typeof first).toBe('number')
       expect(typeof second).toBe('number')
-      expect((await blobs.get(first as number))?.path).toBe('a')
+      expect((await records.get(first as number))?.path).toBe('a')
       await fresh.close()
     }
   })

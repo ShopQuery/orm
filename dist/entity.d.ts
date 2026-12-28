@@ -15,11 +15,11 @@ export declare class LocalEntity<Model extends BaseModel> {
     fetchList(options?: ApiListOptions): Promise<{
         data: Model[];
         meta: {
-            total: number;
             perPage: number;
             currentPage: number;
             firstPage: number;
             lastPage: number;
+            total: number;
         } | undefined;
     }>;
     localList(queryKey: string): Promise<Model[]>;

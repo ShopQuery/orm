@@ -75,7 +75,6 @@ export class RetryOutbox {
         if (entry.attempts >= BaseModel.MAX_ATTEMPTS) return 'skip'
         return this.isRetryDue(entry) ? 'retry' : 'skip'
       })
-      await this.client.blobs.syncPending()
     } finally {
       this.isRunning = false
     }

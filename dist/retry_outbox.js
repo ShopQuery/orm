@@ -66,7 +66,6 @@ export class RetryOutbox {
                     return 'skip';
                 return this.isRetryDue(entry) ? 'retry' : 'skip';
             });
-            await this.client.blobs.syncPending();
         }
         finally {
             this.isRunning = false;

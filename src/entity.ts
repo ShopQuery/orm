@@ -138,8 +138,6 @@ export class LocalEntity<Model extends BaseModel> {
       })
     }
 
-    void this.client.blobs.hydrateApiRows(data.data)
-
     return { ...data, data: rows, meta: pagination }
   }
 
@@ -186,13 +184,11 @@ export class LocalEntity<Model extends BaseModel> {
       await this.client.outbox.isPendingDelete(this.model.entity, storageRow.id)
     ) {
       await this.store.delete(storageRow.id)
-      void this.client.blobs.hydrateApiRows([row])
       return this.hydrate(row) as Model
     }
 
     const changed = await this.locallyChangedAfter(requestStartedAt)
     if (!changed.has(storageRow.id)) await this.store.put(storageRow)
-    void this.client.blobs.hydrateApiRows([row])
     return this.hydrate(row) as Model
   }
 

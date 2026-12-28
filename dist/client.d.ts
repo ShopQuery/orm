@@ -1,24 +1,21 @@
-import { BlobManager } from './blob_manager.js';
 import type { BaseModel, ModelClass } from './base_model.js';
 import { LocalEntity } from './entity.js';
 import { Outbox } from './outbox.js';
 import { QueryCache } from './query_cache.js';
 import { SnapshotCache } from './snapshot_cache.js';
-import type { LocalBlobRecord, LocalClientOptions, LocalClock, LocalDriver, LocalErrorReporter, LocalOutboxEntry, LocalQueryRecord, LocalRestClient, LocalSchema, LocalSnapshotRecord, LocalStore } from './types.js';
+import type { LocalClientOptions, LocalClock, LocalDriver, LocalErrorReporter, LocalOutboxEntry, LocalQueryRecord, LocalRestClient, LocalSchema, LocalSnapshotRecord, LocalStore } from './types.js';
 export declare class LocalClient {
     private readonly driver;
     readonly schema: LocalSchema;
     readonly clock: LocalClock;
     reporter: LocalErrorReporter;
     readonly ready: Promise<void>;
-    readonly blobStore: LocalStore<LocalBlobRecord, number>;
     readonly outboxStore: LocalStore<LocalOutboxEntry>;
     readonly queryStore: LocalStore<LocalQueryRecord>;
     readonly snapshotStore: LocalStore<LocalSnapshotRecord>;
     readonly queryCache: QueryCache;
     readonly outbox: Outbox;
     readonly snapshots: SnapshotCache;
-    readonly blobs: BlobManager;
     private readonly storeCache;
     private readonly entityCache;
     private restTransport?;

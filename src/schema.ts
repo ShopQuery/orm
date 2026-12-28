@@ -111,14 +111,9 @@ export const getRelations = (model: object) => {
 
 export const buildLocalSchema = (
   models: ModelClass[] = getModels(),
-  version = 16
+  version = 17
 ): LocalSchema => {
   const stores: Record<string, LocalStoreSchema> = {
-    blobs: {
-      autoIncrement: true,
-      indexes: ['type', 'status', 'updatedAt'],
-      unique: ['path']
-    },
     outbox: {
       indexes: [
         'entity',

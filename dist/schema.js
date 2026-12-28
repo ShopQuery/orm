@@ -72,13 +72,8 @@ export const getRelations = (model) => {
     }
     return Array.from(relations.values());
 };
-export const buildLocalSchema = (models = getModels(), version = 16) => {
+export const buildLocalSchema = (models = getModels(), version = 17) => {
     const stores = {
-        blobs: {
-            autoIncrement: true,
-            indexes: ['type', 'status', 'updatedAt'],
-            unique: ['path']
-        },
         outbox: {
             indexes: [
                 'entity',
