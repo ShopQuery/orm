@@ -1,4 +1,3 @@
-import { BlobManager } from './blob_manager.js';
 import { LocalEntity } from './entity.js';
 import { Outbox } from './outbox.js';
 import { QueryCache } from './query_cache.js';
@@ -9,39 +8,18 @@ const systemClock = {
     nowMs: () => Date.now()
 };
 const defaultReporter = () => { };
-const defaultBlobTransport = {
-    upload: async (content, url) => {
-        const response = await fetch(url, {
-            method: 'PUT',
-            body: content,
-            headers: content.type ? { 'Content-Type': content.type } : undefined
-        });
-        if (!response.ok)
-            throw new Error(`Failed to upload media (${response.status})`);
-    },
-    download: async (url) => {
-        const response = await fetch(url);
-        if (!response.ok)
-            throw new Error(`Failed to download media (${response.status})`);
-        return response.blob();
-    }
-};
-const defaultObjectUrl = (blob) => URL.createObjectURL(blob);
-const defaultRevokeObjectUrl = (url) => URL.revokeObjectURL(url);
 export class LocalClient {
     driver;
     schema;
     clock;
     reporter;
     ready;
-    blobStore;
     outboxStore;
     queryStore;
     snapshotStore;
     queryCache;
     outbox;
     snapshots;
-    blobs;
     storeCache = new Map();
     entityCache = new WeakMap();
     restTransport;
@@ -51,14 +29,12 @@ export class LocalClient {
         this.reporter = options.reporter ?? defaultReporter;
         this.schema = buildLocalSchema(options.models ?? getModels());
         this.ready = this.driver.open(this.schema);
-        this.blobStore = this.store('blobs');
         this.outboxStore = this.store('outbox');
         this.queryStore = this.store('queries');
         this.snapshotStore = this.store('snapshots');
         this.queryCache = new QueryCache(this);
         this.outbox = new Outbox(this);
         this.snapshots = new SnapshotCache(this);
-        this.blobs = new BlobManager(this, options.blobTransport ?? defaultBlobTransport, options.objectUrl ?? defaultObjectUrl, options.revokeObjectUrl ?? defaultRevokeObjectUrl);
     }
     store(name) {
         let store = this.storeCache.get(name);
@@ -109,7 +85,6 @@ export class LocalClient {
             for (const name of names)
                 await this.store(name).clear();
         });
-        this.blobs.clearObjectUrls();
     }
     async invalidateQueries(entity, options = {}) {
         const timestamp = this.now();

@@ -5,7 +5,6 @@ import { registerColumn, registerModel, registerRelation } from '~/schema.js'
 import { MemoryDriver } from '~/drivers/memory.js'
 import type {
   ColumnOptions,
-  LocalBlobTransport,
   LocalClock,
   LocalDriver,
   LocalErrorReporter,
@@ -126,9 +125,6 @@ export const createTestClient = (
     driver?: LocalDriver
     clock?: TestClock
     reporter?: LocalErrorReporter
-    blobTransport?: LocalBlobTransport
-    objectUrl?: (blob: Blob) => string
-    revokeObjectUrl?: (url: string) => void
     rest?: unknown
   } = {}
 ) => {
@@ -138,13 +134,7 @@ export const createTestClient = (
     driver,
     models,
     clock,
-    reporter: options.reporter ?? (() => {}),
-    blobTransport: options.blobTransport ?? {
-      upload: async () => undefined,
-      download: async () => new Blob(['media'], { type: 'image/png' })
-    },
-    objectUrl: options.objectUrl ?? (() => 'blob:test'),
-    revokeObjectUrl: options.revokeObjectUrl ?? (() => {})
+    reporter: options.reporter ?? (() => {})
   })
   if (options.rest) client.setRest(options.rest as any)
   else client.setRest({} as any)

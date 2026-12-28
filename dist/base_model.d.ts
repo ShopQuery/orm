@@ -37,22 +37,22 @@ export declare class BaseModel {
     static fetchList<Model extends BaseModel>(this: ModelClass<Model>, options?: ApiListOptions): Promise<{
         data: Model[];
         meta: {
-            total: number;
             perPage: number;
             currentPage: number;
             firstPage: number;
             lastPage: number;
+            total: number;
         } | undefined;
     }>;
     static fetchShow<Model extends BaseModel>(this: ModelClass<Model>, id: string, params?: Record<string, unknown>): Promise<Model>;
     static apiList<Model extends BaseModel>(this: ModelClass<Model>, rest: LocalRestClient, options?: ApiListOptions): Promise<{
         data: Model[];
         meta: {
-            total: number;
             perPage: number;
             currentPage: number;
             firstPage: number;
             lastPage: number;
+            total: number;
         } | undefined;
     }>;
     static apiShow<Model extends BaseModel>(this: ModelClass<Model>, rest: LocalRestClient, id: string, params?: Record<string, unknown>): Promise<Model>;

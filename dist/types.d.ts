@@ -85,23 +85,6 @@ export type LocalQueryRecord = {
     createdAt: string;
     updatedAt: string;
 };
-export type LocalBlobStatus = 'cached' | 'pending_upload' | 'uploading' | 'pending_download' | 'downloading' | 'pending_delete' | 'failed';
-export type LocalBlobVisibility = string;
-export type LocalBlobRecord = {
-    id?: number;
-    path: string;
-    type: string;
-    content?: Blob;
-    size?: number;
-    apiUrl?: string;
-    uploadUrl?: string;
-    visibility?: LocalBlobVisibility;
-    status: LocalBlobStatus;
-    attempts: number;
-    lastError?: string;
-    createdAt: string;
-    updatedAt: string;
-};
 export type LocalSnapshotRecord = {
     id: string;
     value: unknown;
@@ -189,18 +172,11 @@ export type LocalClock = {
     nowMs: () => number;
 };
 export type LocalErrorReporter = (error: unknown, context?: Record<string, unknown>) => void;
-export type LocalBlobTransport = {
-    upload: (content: Blob, url: string) => Promise<unknown>;
-    download: (url: string) => Promise<Blob>;
-};
 export type LocalClientOptions = {
     driver: LocalDriver;
     models?: ModelClass[];
     clock?: LocalClock;
     reporter?: LocalErrorReporter;
-    blobTransport?: LocalBlobTransport;
-    objectUrl?: (blob: Blob) => string;
-    revokeObjectUrl?: (url: string) => void;
 };
 export type Primitive = number | string | boolean | undefined;
 export type LocalQueryKeyPart = Primitive | {

@@ -1,4 +1,3 @@
-import { BlobManager } from '~/blob_manager.js'
 import type { BaseModel, ModelClass } from '~/base_model.js'
 import { LocalEntity } from '~/entity.js'
 import { Outbox } from '~/outbox.js'
@@ -6,8 +5,6 @@ import { QueryCache } from '~/query_cache.js'
 import { buildLocalSchema, getModels, getRelations } from '~/schema.js'
 import { SnapshotCache } from '~/snapshot_cache.js'
 import type {
-  LocalBlobRecord,
-  LocalBlobTransport,
   LocalClientOptions,
   LocalClock,
   LocalDriver,
@@ -27,40 +24,17 @@ const systemClock: LocalClock = {
 
 const defaultReporter: LocalErrorReporter = () => {}
 
-const defaultBlobTransport: LocalBlobTransport = {
-  upload: async (content, url) => {
-    const response = await fetch(url, {
-      method: 'PUT',
-      body: content,
-      headers: content.type ? { 'Content-Type': content.type } : undefined
-    })
-    if (!response.ok)
-      throw new Error(`Failed to upload media (${response.status})`)
-  },
-  download: async (url) => {
-    const response = await fetch(url)
-    if (!response.ok)
-      throw new Error(`Failed to download media (${response.status})`)
-    return response.blob()
-  }
-}
-
-const defaultObjectUrl = (blob: Blob) => URL.createObjectURL(blob)
-const defaultRevokeObjectUrl = (url: string) => URL.revokeObjectURL(url)
-
 export class LocalClient {
   readonly schema: LocalSchema
   readonly clock: LocalClock
   reporter: LocalErrorReporter
   readonly ready: Promise<void>
-  readonly blobStore: LocalStore<LocalBlobRecord, number>
   readonly outboxStore: LocalStore<LocalOutboxEntry>
   readonly queryStore: LocalStore<LocalQueryRecord>
   readonly snapshotStore: LocalStore<LocalSnapshotRecord>
   readonly queryCache: QueryCache
   readonly outbox: Outbox
   readonly snapshots: SnapshotCache
-  readonly blobs: BlobManager
 
   private readonly storeCache = new Map<string, LocalStore<any, any>>()
   private readonly entityCache = new WeakMap<ModelClass, LocalEntity<any>>()
@@ -75,7 +49,6 @@ export class LocalClient {
     this.schema = buildLocalSchema(options.models ?? getModels())
     this.ready = this.driver.open(this.schema)
 
-    this.blobStore = this.store<LocalBlobRecord, number>('blobs')
     this.outboxStore = this.store<LocalOutboxEntry>('outbox')
     this.queryStore = this.store<LocalQueryRecord>('queries')
     this.snapshotStore = this.store<LocalSnapshotRecord>('snapshots')
@@ -83,12 +56,6 @@ export class LocalClient {
     this.queryCache = new QueryCache(this)
     this.outbox = new Outbox(this)
     this.snapshots = new SnapshotCache(this)
-    this.blobs = new BlobManager(
-      this,
-      options.blobTransport ?? defaultBlobTransport,
-      options.objectUrl ?? defaultObjectUrl,
-      options.revokeObjectUrl ?? defaultRevokeObjectUrl
-    )
   }
 
   store<T = any, K = string>(name: string): LocalStore<T, K> {
@@ -150,7 +117,6 @@ export class LocalClient {
     await this.driver.transaction(names, async () => {
       for (const name of names) await this.store(name).clear()
     })
-    this.blobs.clearObjectUrls()
   }
 
   async invalidateQueries(

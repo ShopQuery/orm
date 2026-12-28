@@ -1,7 +1,6 @@
 export * from './types.js';
 export * from './base_api.js';
 export * from './base_model.js';
-export * from './blob_manager.js';
 export * from './client.js';
 export * from './decorators.js';
 export * from './entity.js';
