@@ -47,8 +47,6 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    env:
-      NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
     steps:
       - name: Checkout code
@@ -80,4 +78,4 @@ jobs:
 
       - name: Publish package
         if: steps.version.outputs.published == 'false'
-        run: npm publish --access public --provenance
+        run: npm publish --access public
