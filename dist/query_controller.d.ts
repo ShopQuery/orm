@@ -14,9 +14,9 @@ export declare class LocalQueryController<Model extends BaseModel, Data> {
         key: unknown[];
         keyHash: string;
     };
-    record(): Promise<import("~/types.js").LocalQueryRecord | undefined>;
+    record(): Promise<import("./types.js").LocalQueryRecord | undefined>;
     ensureRecord(): Promise<{
-        record: import("~/types.js").LocalQueryRecord;
+        record: import("./types.js").LocalQueryRecord;
         isNew: boolean;
     }>;
     runInitial(skipApi?: boolean): Promise<Data>;
