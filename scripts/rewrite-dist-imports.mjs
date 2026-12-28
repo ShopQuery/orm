@@ -17,7 +17,7 @@ const rewriteSpecifier = (file, specifier) => {
 const rewriteFile = async (file) => {
   const source = await readFile(file, 'utf8')
   const next = source.replace(
-    /((?:from|import)\s*['"])(~\/[^'"]+)(['"])/g,
+    /((?:\bfrom\s*|\bimport\s*(?:\(\s*)?)['"])(~\/[^'"]+)(['"])/g,
     (_, prefix, specifier, suffix) =>
       `${prefix}${rewriteSpecifier(file, specifier)}${suffix}`
   )

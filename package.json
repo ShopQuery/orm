@@ -1,7 +1,26 @@
 {
   "name": "@shopquery/orm",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": false,
+  "description": "Local-first ORM foundation for ShopQuery apps.",
+  "keywords": [
+    "orm",
+    "local-first",
+    "typescript",
+    "dexie",
+    "indexeddb"
+  ],
+  "homepage": "https://github.com/ShopQuery/orm#readme",
+  "bugs": {
+    "url": "https://github.com/ShopQuery/orm/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ShopQuery/orm.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "sideEffects": [
     "./dist/decorators.js"

@@ -17,6 +17,14 @@ Includes:
 - `@shopquery/orm/dexie` — IndexedDB/Dexie driver
 - `@shopquery/orm/memory` — in-memory driver
 
+## Install
+
+```bash
+yarn add @shopquery/orm
+```
+
+`dexie` is an optional peer dependency; install it when using the Dexie driver.
+
 ## Setup
 
 ```ts

@@ -28,7 +28,7 @@ export declare class LocalClient {
     get rest(): LocalRestClient;
     now(): string;
     nowMs(): number;
-    observe<T>(query: () => T | Promise<T>, stores?: string[]): import("~/types.js").LocalObservation<T>;
+    observe<T>(query: () => T | Promise<T>, stores?: string[]): import("./types.js").LocalObservation<T>;
     transaction<T>(stores: string[], fn: () => Promise<T>): Promise<T>;
     clear(): Promise<void>;
     invalidateQueries(entity: string, options?: {
