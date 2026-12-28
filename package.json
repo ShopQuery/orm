@@ -1,6 +1,6 @@
 {
   "name": "@shopquery/orm",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": false,
   "description": "Local-first ORM foundation for ShopQuery apps.",
   "keywords": [
