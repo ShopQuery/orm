@@ -1,6 +1,6 @@
-import { BaseApi } from './base_api.js';
-import { getLocalClient } from './client.js';
-import { apiParams as buildApiParams, buildApiPayload as buildModelApiPayload, createApiPayload as createModelApiPayload, fromApi, markSynced as markModelSynced, toModel as createModel } from './serialization.js';
+import { BaseApi } from '#/base_api.js';
+import { getLocalClient } from '#/client.js';
+import { apiParams as buildApiParams, buildApiPayload as buildModelApiPayload, createApiPayload as createModelApiPayload, fromApi, markSynced as markModelSynced, toModel as createModel } from '#/serialization.js';
 export class BaseModel {
     id;
     createdAt;

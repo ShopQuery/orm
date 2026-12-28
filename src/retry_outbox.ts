@@ -1,6 +1,6 @@
-import { BaseModel } from '~/base_model.js'
-import { getLocalClient, type LocalClient } from '~/client.js'
-import type { LocalOutboxEntry } from '~/types.js'
+import { BaseModel } from '#/base_model.js'
+import { getLocalClient, type LocalClient } from '#/client.js'
+import type { LocalOutboxEntry } from '#/types.js'
 
 export class RetryOutbox {
   private static readonly intervalMs = 1000

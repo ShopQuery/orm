@@ -1,11 +1,11 @@
-import { applyQuerySpec, cloneValue, resolveUpdate } from '~/drivers/utils.js'
+import { applyQuerySpec, cloneValue, resolveUpdate } from '#/drivers/utils.js'
 import type {
   LocalDriver,
   LocalObservation,
   LocalSchema,
   LocalStore,
   LocalStoreSchema
-} from '~/types.js'
+} from '#/types.js'
 
 const primaryKeyOf = (schema: LocalStoreSchema) => schema.primaryKey ?? 'id'
 

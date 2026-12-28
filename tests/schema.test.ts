@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { BaseApi } from '~/base_api.js'
-import { BaseModel } from '~/base_model.js'
-import { column, localModel, relation } from '~/decorators.js'
+import { BaseApi } from '#/base_api.js'
+import { BaseModel } from '#/base_model.js'
+import { column, localModel, relation } from '#/decorators.js'
 import {
   apiParams,
   applyDefaults,
@@ -10,14 +10,14 @@ import {
   fromApi,
   markSynced,
   toModel
-} from '~/serialization.js'
+} from '#/serialization.js'
 import {
   buildLocalSchema,
   getColumns,
   getModel,
   getModels,
   getRelations
-} from '~/schema.js'
+} from '#/schema.js'
 import { defineTestModel } from './helpers.js'
 
 describe('standard decorators and schema metadata', () => {

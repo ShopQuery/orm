@@ -1,6 +1,6 @@
-import type { LocalClient } from '~/client.js'
-import { serializeQueryKey } from '~/query_key.js'
-import type { LocalSnapshotRecord } from '~/types.js'
+import type { LocalClient } from '#/client.js'
+import { serializeQueryKey } from '#/query_key.js'
+import type { LocalSnapshotRecord } from '#/types.js'
 
 export class SnapshotCache {
   constructor(private readonly client: LocalClient) {}

@@ -1,9 +1,9 @@
-import type { BaseModel, ModelClass } from '~/base_model.js'
-import { LocalEntity } from '~/entity.js'
-import { Outbox } from '~/outbox.js'
-import { QueryCache } from '~/query_cache.js'
-import { buildLocalSchema, getModels, getRelations } from '~/schema.js'
-import { SnapshotCache } from '~/snapshot_cache.js'
+import type { BaseModel, ModelClass } from '#/base_model.js'
+import { LocalEntity } from '#/entity.js'
+import { Outbox } from '#/outbox.js'
+import { QueryCache } from '#/query_cache.js'
+import { buildLocalSchema, getModels, getRelations } from '#/schema.js'
+import { SnapshotCache } from '#/snapshot_cache.js'
 import type {
   LocalClientOptions,
   LocalClock,
@@ -15,7 +15,7 @@ import type {
   LocalSchema,
   LocalSnapshotRecord,
   LocalStore
-} from '~/types.js'
+} from '#/types.js'
 
 const systemClock: LocalClock = {
   now: () => new Date().toISOString(),

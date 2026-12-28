@@ -1,4 +1,4 @@
-import { BaseApi } from './base_api.js';
+import { BaseApi } from '#/base_api.js';
 const BASE_COLUMNS = [
     { property: 'id', primary: true },
     { property: 'createdAt', index: true },

@@ -1,5 +1,5 @@
-import { makeId } from './id.js';
-import { getColumns, getRelations } from './schema.js';
+import { makeId } from '#/id.js';
+import { getColumns, getRelations } from '#/schema.js';
 export const markSynced = (row, timestamp) => {
     row.syncState = 'clean';
     row.lastSyncedAt = timestamp;

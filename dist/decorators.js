@@ -1,4 +1,4 @@
-import { registerModel, registerModelColumns, registerModelRelations } from './schema.js';
+import { registerModel, registerModelColumns, registerModelRelations } from '#/schema.js';
 const metadataSymbol = Symbol.for('Symbol.metadata');
 if (!Symbol.metadata) {
     Object.defineProperty(Symbol, 'metadata', {

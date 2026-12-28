@@ -46,12 +46,15 @@
     },
     "./package.json": "./package.json"
   },
+  "imports": {
+    "#/*": "./dist/*"
+  },
   "files": [
     "dist",
     "README.md"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json && node scripts/rewrite-dist-imports.mjs",
+    "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
     "test:watch": "vitest",

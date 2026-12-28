@@ -1,6 +1,6 @@
-import type { ModelClass } from './base_model.js';
-import type { LocalClient } from './client.js';
-import type { LocalOperation, LocalOutboxEntry } from './types.js';
+import type { ModelClass } from '#/base_model.js';
+import type { LocalClient } from '#/client.js';
+import type { LocalOperation, LocalOutboxEntry } from '#/types.js';
 export declare class Outbox {
     private readonly client;
     private queue;

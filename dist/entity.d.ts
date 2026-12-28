@@ -1,6 +1,6 @@
-import type { BaseModel, ModelClass } from './base_model.js';
-import type { LocalClient } from './client.js';
-import type { ApiListOptions, BulkUpdateOptions, LocalCustomRequest, UpdateOptions, WriteOptions } from './types.js';
+import type { BaseModel, ModelClass } from '#/base_model.js';
+import type { LocalClient } from '#/client.js';
+import type { ApiListOptions, BulkUpdateOptions, LocalCustomRequest, UpdateOptions, WriteOptions } from '#/types.js';
 export declare class LocalEntity<Model extends BaseModel> {
     readonly client: LocalClient;
     readonly model: ModelClass<Model>;

@@ -1,9 +1,9 @@
-import type { BaseModel, ModelClass } from './base_model.js';
-import { LocalEntity } from './entity.js';
-import { Outbox } from './outbox.js';
-import { QueryCache } from './query_cache.js';
-import { SnapshotCache } from './snapshot_cache.js';
-import type { LocalClientOptions, LocalClock, LocalDriver, LocalErrorReporter, LocalOutboxEntry, LocalQueryRecord, LocalRestClient, LocalSchema, LocalSnapshotRecord, LocalStore } from './types.js';
+import type { BaseModel, ModelClass } from '#/base_model.js';
+import { LocalEntity } from '#/entity.js';
+import { Outbox } from '#/outbox.js';
+import { QueryCache } from '#/query_cache.js';
+import { SnapshotCache } from '#/snapshot_cache.js';
+import type { LocalClientOptions, LocalClock, LocalDriver, LocalErrorReporter, LocalOutboxEntry, LocalQueryRecord, LocalRestClient, LocalSchema, LocalSnapshotRecord, LocalStore } from '#/types.js';
 export declare class LocalClient {
     private readonly driver;
     readonly schema: LocalSchema;
@@ -28,7 +28,7 @@ export declare class LocalClient {
     get rest(): LocalRestClient;
     now(): string;
     nowMs(): number;
-    observe<T>(query: () => T | Promise<T>, stores?: string[]): import("./types.js").LocalObservation<T>;
+    observe<T>(query: () => T | Promise<T>, stores?: string[]): import("#/types.js").LocalObservation<T>;
     transaction<T>(stores: string[], fn: () => Promise<T>): Promise<T>;
     clear(): Promise<void>;
     invalidateQueries(entity: string, options?: {

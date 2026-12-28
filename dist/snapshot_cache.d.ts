@@ -1,4 +1,4 @@
-import type { LocalClient } from './client.js';
+import type { LocalClient } from '#/client.js';
 export declare class SnapshotCache {
     private readonly client;
     constructor(client: LocalClient);

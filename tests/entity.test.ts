@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { ApiList } from '~/types.js'
+import type { ApiList } from '#/types.js'
 import {
   TestApi,
   createTestClient,

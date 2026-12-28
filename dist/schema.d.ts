@@ -1,5 +1,5 @@
-import type { ModelClass, ModelStatic } from './base_model.js';
-import type { ColumnDefinition, LocalSchema, RelationDefinition } from './types.js';
+import type { ModelClass, ModelStatic } from '#/base_model.js';
+import type { ColumnDefinition, LocalSchema, RelationDefinition } from '#/types.js';
 export declare const registerColumn: (model: object, column: ColumnDefinition) => void;
 export declare const registerModelColumns: (model: object, columns: ColumnDefinition[]) => void;
 export declare const registerRelation: (model: object, relation: RelationDefinition) => void;

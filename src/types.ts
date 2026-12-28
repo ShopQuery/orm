@@ -1,5 +1,5 @@
-import type { BaseModel, ModelClass } from '~/base_model.js'
-import type { LocalEntity } from '~/entity.js'
+import type { BaseModel, ModelClass } from '#/base_model.js'
+import type { LocalEntity } from '#/entity.js'
 
 export type SyncState = 'clean' | 'dirty'
 

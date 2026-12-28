@@ -1,4 +1,4 @@
-import type { BaseModel, ModelClass } from './base_model.js';
+import type { BaseModel, ModelClass } from '#/base_model.js';
 export declare const markSynced: <Model extends BaseModel>(row: Model, timestamp: string) => Model;
 export declare const createApiPayload: <Model extends BaseModel>(model: ModelClass<Model>, row: Model) => Record<string, unknown>;
 export declare const buildApiPayload: <Model extends BaseModel>(model: ModelClass<Model>, row: Model, serialize?: (rowPayload: unknown) => Record<string, unknown>) => Record<string, unknown>;

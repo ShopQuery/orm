@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest'
-import { buildLocalSchema, getColumns } from '~/schema.js'
-import type { ModelClass } from '~/base_model.js'
-import { DexieDriver } from '~/drivers/dexie.js'
-import { MemoryDriver } from '~/drivers/memory.js'
+import { buildLocalSchema, getColumns } from '#/schema.js'
+import type { ModelClass } from '#/base_model.js'
+import { DexieDriver } from '#/drivers/dexie.js'
+import { MemoryDriver } from '#/drivers/memory.js'
 
 import { defineTestModel } from './helpers.js'
 

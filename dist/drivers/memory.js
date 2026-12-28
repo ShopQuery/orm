@@ -1,4 +1,4 @@
-import { applyQuerySpec, cloneValue, resolveUpdate } from './utils.js';
+import { applyQuerySpec, cloneValue, resolveUpdate } from '#/drivers/utils.js';
 const primaryKeyOf = (schema) => schema.primaryKey ?? 'id';
 export class MemoryDriver {
     schema;

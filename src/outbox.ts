@@ -1,14 +1,14 @@
-import { makeId } from '~/id.js'
-import type { ModelClass } from '~/base_model.js'
-import type { LocalClient } from '~/client.js'
+import { makeId } from '#/id.js'
+import type { ModelClass } from '#/base_model.js'
+import type { LocalClient } from '#/client.js'
 import type {
   LocalCustomRequest,
   LocalEntryStatus,
   LocalOperation,
   LocalOutboxEntry
-} from '~/types.js'
-import { getModel } from '~/schema.js'
-import { fromApi } from '~/serialization.js'
+} from '#/types.js'
+import { getModel } from '#/schema.js'
+import { fromApi } from '#/serialization.js'
 
 export class Outbox {
   private queue: Promise<void> = Promise.resolve()

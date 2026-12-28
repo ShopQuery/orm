@@ -1,4 +1,4 @@
-import { apiParams, buildApiPayload, fromApi, markSynced, toModel } from './serialization.js';
+import { apiParams, buildApiPayload, fromApi, markSynced, toModel } from '#/serialization.js';
 export class LocalEntity {
     client;
     model;

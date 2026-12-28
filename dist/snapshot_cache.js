@@ -1,4 +1,4 @@
-import { serializeQueryKey } from './query_key.js';
+import { serializeQueryKey } from '#/query_key.js';
 export class SnapshotCache {
     client;
     constructor(client) {

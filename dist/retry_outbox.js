@@ -1,5 +1,5 @@
-import { BaseModel } from './base_model.js';
-import { getLocalClient } from './client.js';
+import { BaseModel } from '#/base_model.js';
+import { getLocalClient } from '#/client.js';
 export class RetryOutbox {
     client;
     static intervalMs = 1000;

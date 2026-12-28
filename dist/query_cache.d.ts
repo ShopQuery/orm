@@ -1,6 +1,6 @@
-import type { BaseModel, ModelClass } from './base_model.js';
-import type { LocalClient } from './client.js';
-import type { LocalQueryKey, LocalQueryMeta, LocalQueryRecord } from './types.js';
+import type { BaseModel, ModelClass } from '#/base_model.js';
+import type { LocalClient } from '#/client.js';
+import type { LocalQueryKey, LocalQueryMeta, LocalQueryRecord } from '#/types.js';
 export declare class QueryCache {
     private readonly client;
     constructor(client: LocalClient);

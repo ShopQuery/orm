@@ -1,5 +1,5 @@
-import type { BaseModel, ModelClass } from '~/base_model.js'
-import type { LocalClient } from '~/client.js'
+import type { BaseModel, ModelClass } from '#/base_model.js'
+import type { LocalClient } from '#/client.js'
 import type {
   ApiList,
   ApiListOptions,
@@ -8,14 +8,14 @@ import type {
   LocalCustomRequest,
   UpdateOptions,
   WriteOptions
-} from '~/types.js'
+} from '#/types.js'
 import {
   apiParams,
   buildApiPayload,
   fromApi,
   markSynced,
   toModel
-} from '~/serialization.js'
+} from '#/serialization.js'
 
 export class LocalEntity<Model extends BaseModel> {
   constructor(

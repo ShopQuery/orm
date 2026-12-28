@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { Primitive } from '~/types.js'
-import { LocalQueryController } from '~/query_controller.js'
+import type { Primitive } from '#/types.js'
+import { LocalQueryController } from '#/query_controller.js'
 import { createTestClient, defineTestModel } from './helpers.js'
 
 const entityName = (prefix: string) =>

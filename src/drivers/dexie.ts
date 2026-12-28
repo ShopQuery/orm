@@ -4,8 +4,8 @@ import type {
   LocalObservation,
   LocalSchema,
   LocalStore
-} from '~/types.js'
-import { applyQuerySpec, resolveUpdate } from './utils.js'
+} from '#/types.js'
+import { applyQuerySpec, resolveUpdate } from '#/drivers/utils.js'
 
 const buildDexieSchema = (schema: LocalSchema) => {
   const stores: Record<string, string> = {}

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { RetryOutbox } from '~/retry_outbox.js'
+import { RetryOutbox } from '#/retry_outbox.js'
 import { TestApi, createTestClient, defineTestModel } from './helpers.js'
 
 const entityName = (prefix: string) =>

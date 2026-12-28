@@ -1,5 +1,5 @@
-import { BaseApi } from './base_api.js';
-import type { ApiListOptions, BulkUpdateOptions, LocalCustomRequest, LocalRestClient, SyncState, UpdateOptions, WriteOptions } from './types.js';
+import { BaseApi } from '#/base_api.js';
+import type { ApiListOptions, BulkUpdateOptions, LocalCustomRequest, LocalRestClient, SyncState, UpdateOptions, WriteOptions } from '#/types.js';
 export type ModelStatic = (new () => BaseModel) & {
     entity: string;
     searchFields: string[];

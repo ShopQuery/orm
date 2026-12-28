@@ -1,4 +1,4 @@
-import { resolveQueryKey } from './query_key.js';
+import { resolveQueryKey } from '#/query_key.js';
 export class QueryCache {
     client;
     constructor(client) {

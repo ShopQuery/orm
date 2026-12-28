@@ -1,6 +1,6 @@
-import { makeId } from './id.js';
-import { getModel } from './schema.js';
-import { fromApi } from './serialization.js';
+import { makeId } from '#/id.js';
+import { getModel } from '#/schema.js';
+import { fromApi } from '#/serialization.js';
 export class Outbox {
     client;
     queue = Promise.resolve();

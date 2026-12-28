@@ -1,8 +1,8 @@
-import { LocalEntity } from './entity.js';
-import { Outbox } from './outbox.js';
-import { QueryCache } from './query_cache.js';
-import { buildLocalSchema, getModels, getRelations } from './schema.js';
-import { SnapshotCache } from './snapshot_cache.js';
+import { LocalEntity } from '#/entity.js';
+import { Outbox } from '#/outbox.js';
+import { QueryCache } from '#/query_cache.js';
+import { buildLocalSchema, getModels, getRelations } from '#/schema.js';
+import { SnapshotCache } from '#/snapshot_cache.js';
 const systemClock = {
     now: () => new Date().toISOString(),
     nowMs: () => Date.now()
